@@ -1,23 +1,25 @@
 from pydantic import BaseModel
-from typing import List, Optional
+from typing import List, Optional, Union
+
+RankValue = Optional[Union[str, int, float]]
 
 class SchemeInput(BaseModel):
     schemeId: str
-    rank: Optional[str] = ''
-    score: Optional[str] = ''
+    rank: RankValue = ''
+    score: RankValue = ''
     note: Optional[str] = ''
 
 class ExpertAttribute(BaseModel):
     attributeId: str
     participate: bool = True
-    attributeRank: Optional[str] = ''
+    attributeRank: RankValue = ''
     schemeInputs: List[SchemeInput]
     pairwiseText: Optional[str] = ''
 
 class Expert(BaseModel):
     id: str
     name: str
-    weight: float
+    weight: Union[int, float]
     attributes: List[ExpertAttribute]
 
 class Attribute(BaseModel):
@@ -30,13 +32,13 @@ class Scheme(BaseModel):
 
 class FamRequest(BaseModel):
     projectName: Optional[str] = 'FAM'
-    epsilon: Optional[str] = '0.0001'
-    alpha: Optional[str] = '1'
-    beta: Optional[str] = '1'
-    zTolerance: Optional[str] = '0.00001'
-    bigM: Optional[str] = '1'
+    epsilon: RankValue = '0.0001'
+    alpha: RankValue = '1'
+    beta: RankValue = '1'
+    zTolerance: RankValue = '0.00001'
+    bigM: RankValue = '1'
     lambdaVector: Optional[str] = '1,1,1'
-    tieThreshold: Optional[float] = 0.03
+    tieThreshold: Union[int, float] = 0.03
     experts: List[Expert]
     attributes: List[Attribute]
     schemes: List[Scheme]

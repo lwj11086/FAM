@@ -375,7 +375,7 @@ export default function App() {
                                 </tbody>
                               </table>
                             </div>
-                            <label className="block"><span className="mb-1 block text-sm">方案相对重要性比值</span><textarea rows={3} className="w-full rounded-2xl border p-3" value={attr.pairwiseText} onChange={(e) => updateExpertAttribute(expert.id, attr.attributeId, { pairwiseText: e.target.value })} /></label>
+                            <label className="block"><span className="mb-1 block text-sm">方案相对重要性比值</span><textarea rows={4} className="w-full rounded-2xl border p-3 placeholder:text-slate-400" placeholder={`填写格式示例： 方案A/方案B=1.2;方案A/方案C=1.5  可换行，也可用分号分隔`} value={attr.pairwiseText} onChange={(e) => updateExpertAttribute(expert.id, attr.attributeId, {pairwiseText: e.target.value})}/></label>
                           </div>
                         )}
                       </div>
